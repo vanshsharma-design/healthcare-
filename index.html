@@ -1,0 +1,88 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="main-header">
+      <button class="toggle-btn" id="toggle-btn">
+        <i class="fas fa-moon"></i>
+      </button>
+      <h1><i class="fas fa-chart-line"></i> Your Health Dashboard</h1>
+    </header>
+
+    <main class="dashboard-grid">
+      <div class="dashboard-card daily-tip">
+        <h3><i class="fas fa-lightbulb"></i> Daily Tip</h3>
+        <p id="tip-text"></p>
+      </div>
+
+      <div class="dashboard-card main-action-card">
+        <h3><i class="fas fa-weight"></i> Generate Schedule</h3>
+        <label for="weight">Enter Your Weight (kg):</label>
+        <input type="number" id="weight" placeholder="e.g. 70">
+        <button id="generateScheduleBtn" class="animated-btn">
+          <span>Generate Schedule</span>
+        </button>
+        <div class="schedule-section">
+          <h4>Your Auto Schedule:</h4>
+          <ul id="scheduleList"></ul>
+        </div>
+      </div>
+
+      <div class="dashboard-card task-card">
+        <h3><i class="fas fa-tasks"></i> Add Your Task</h3>
+        <input type="text" id="taskInput" placeholder="e.g. Go for a walk">
+        <input type="time" id="taskTime">
+        <label class="checkbox-label"><input type="checkbox" id="repeatDaily" checked> Repeat Daily</label>
+        <button id="addTaskBtn" class="animated-btn">
+          <span>Add Task</span>
+        </button>
+        <ul id="taskList"></ul>
+      </div>
+
+      <div class="dashboard-card reminder-card">
+        <h3><i class="fas fa-bell"></i> Set Reminder</h3>
+        <input type="text" id="reminderInput" placeholder="Drink Water">
+        <input type="time" id="reminderTime">
+        <label class="checkbox-label"><input type="checkbox" id="reminderRepeat" checked> Repeat Daily</label>
+        <button id="setReminderBtn" class="animated-btn">
+          <span>Set Reminder</span>
+        </button>
+        <ul id="reminderList"></ul>
+      </div>
+
+      <div class="dashboard-card goal-card">
+        <h3><i class="fas fa-tint"></i> Water Intake Goal</h3>
+        <p>Your daily goal is 2L.</p>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="waterProgress"></div>
+        </div>
+        <p id="progress-text">0% Complete</p>
+        <button id="addWaterBtn" class="animated-btn">
+          <span>+250 ml</span>
+        </button>
+
+      </div>
+      <div class="dashboard-card completed-card">
+    <h3><i class="fas fa-check-circle"></i> Completed Tasks</h3>
+    <ul id="completedList"></ul>
+</div>
+<div class="dashboard-card streak-card">
+        <h3><i class="fas fa-fire"></i> Daily Streak</h3>
+        <div class="streak-counter">
+          <span id="streakCount">0</span>
+          <span> Days</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
